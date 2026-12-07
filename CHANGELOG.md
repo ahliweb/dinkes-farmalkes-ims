@@ -7,6 +7,11 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 
 ## [Unreleased]
 
+### Security
+
+- Added a layered CI security workflow (`keamanan.yml`) without CodeQL: gitleaks, OpenGrep with pinned rules, and per-ecosystem L1 checkers (OSV-Scanner offline, zizmor, actionlint, hadolint, ShellCheck, Bandit), with baselines that may only shrink.
+- Pinned third-party GitHub Actions in existing workflows to commit SHAs and narrowed `release-on-version-change.yml` to `contents: read` at workflow level (write only on the release job).
+
 ## [1.29.3] - 2026-07-24
 
 ### Changed
