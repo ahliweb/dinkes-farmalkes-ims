@@ -868,13 +868,6 @@ function initStockTransferTable() {
         }
     }
 
-    const escapeHtml = (value) => String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-
     const renderRows = (rows) => {
         tableBody.innerHTML = '';
         if (!rows || rows.length === 0) {
@@ -884,33 +877,69 @@ function initStockTransferTable() {
             return;
         }
 
+        const el = (tag, className, text) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = String(text ?? '');
+            return node;
+        };
+
+        const badgeCell = (text) => {
+            const td = el('td');
+            td.appendChild(el('span', 'badge bg-light text-dark border', text));
+            return td;
+        };
+
         rows.forEach((row) => {
             const lineState = lineStateByStockId.get(String(row.stock_id));
             const rowErrors = Array.isArray(lineState?.errors) ? lineState.errors : [];
             const quantityValue = lineState?.quantity ? lineState.quantity : '0';
-            const invalidClass = rowErrors.length > 0 ? ' is-invalid' : '';
-            const errorMarkup = rowErrors.length > 0
-                ? `<div class="invalid-feedback d-block">${escapeHtml(rowErrors.join(' '))}</div>`
-                : '';
             const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td><code>${escapeHtml(row.kode)}</code><input type="hidden" name="stock_id" value="${escapeHtml(row.stock_id)}"></td>
-                <td>${escapeHtml(row.nama)}</td>
-                <td><span class="badge bg-light text-dark border">${escapeHtml(row.kategori || '-')}</span></td>
-                <td>${escapeHtml(row.batch)}</td>
-                <td>${escapeHtml(row.expiry)}</td>
-                <td class="text-end fw-semibold">${escapeHtml(formatDecimal(row.available))}</td>
-                <td><span class="badge bg-light text-dark border">${escapeHtml(row.funding)}</span></td>
-                <td>
-                    <div class="input-group input-group-sm">
-                        <input type="number" step="0.01" min="0" max="${escapeHtml(row.available)}" name="quantity" class="form-control form-control-sm${invalidClass}" value="${escapeHtml(quantityValue)}" placeholder="0">
-                        <button type="button" class="btn btn-outline-secondary js-fill-max" data-available="${escapeHtml(row.available)}" title="Isi Semua" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Isi Semua">
-                            <i class="bi bi-arrow-bar-down"></i>
-                        </button>
-                    </div>
-                    ${errorMarkup}
-                </td>
-            `;
+
+            const kodeCell = el('td');
+            kodeCell.appendChild(el('code', '', row.kode));
+            const stockIdInput = document.createElement('input');
+            stockIdInput.type = 'hidden';
+            stockIdInput.name = 'stock_id';
+            stockIdInput.value = String(row.stock_id ?? '');
+            kodeCell.appendChild(stockIdInput);
+            tr.appendChild(kodeCell);
+
+            tr.appendChild(el('td', '', row.nama));
+            tr.appendChild(badgeCell(row.kategori || '-'));
+            tr.appendChild(el('td', '', row.batch));
+            tr.appendChild(el('td', '', row.expiry));
+            tr.appendChild(el('td', 'text-end fw-semibold', formatDecimal(row.available)));
+            tr.appendChild(badgeCell(row.funding));
+
+            const qtyCell = el('td');
+            const group = el('div', 'input-group input-group-sm');
+            const qtyInput = document.createElement('input');
+            qtyInput.type = 'number';
+            qtyInput.step = '0.01';
+            qtyInput.min = '0';
+            qtyInput.max = String(row.available ?? '');
+            qtyInput.name = 'quantity';
+            qtyInput.className = rowErrors.length > 0 ? 'form-control form-control-sm is-invalid' : 'form-control form-control-sm';
+            qtyInput.value = String(quantityValue);
+            qtyInput.placeholder = '0';
+            group.appendChild(qtyInput);
+
+            const fillButton = el('button', 'btn btn-outline-secondary js-fill-max');
+            fillButton.type = 'button';
+            fillButton.dataset.available = String(row.available ?? '');
+            fillButton.title = 'Isi Semua';
+            fillButton.dataset.bsToggle = 'tooltip';
+            fillButton.dataset.bsPlacement = 'top';
+            fillButton.dataset.bsTitle = 'Isi Semua';
+            fillButton.appendChild(el('i', 'bi bi-arrow-bar-down'));
+            group.appendChild(fillButton);
+            qtyCell.appendChild(group);
+
+            if (rowErrors.length > 0) {
+                qtyCell.appendChild(el('div', 'invalid-feedback d-block', rowErrors.join(' ')));
+            }
+            tr.appendChild(qtyCell);
             tableBody.appendChild(tr);
         });
 

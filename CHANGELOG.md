@@ -12,6 +12,7 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 - Dependensi dinaikkan untuk menutup kerentanan yang dilaporkan `pip-audit`: Django 6.0.7 ke 6.0.11, sqlparse 0.5.5 ke 0.6.1, Pillow 12.3.0 ke 13.0.0 (rilis mayor; validasi unggah gambar diuji ulang), dan tablib 3.9.0 ke 3.10.0.
 - Pengerasan escape keluaran pada render baris stok di `app.js` (semua nilai data kini melewati `escapeHtml`).
 - Workflow `opencode` kini hanya berjalan untuk komentar dari OWNER, MEMBER, atau COLLABORATOR.
+- Render baris stok di `app.js` kini dibangun dengan `createElement`/`textContent` tanpa `innerHTML`; keluaran DOM identik.
 - Added a layered CI security workflow (`keamanan.yml`) without CodeQL: gitleaks, OpenGrep with pinned rules, and per-ecosystem L1 checkers (OSV-Scanner offline, zizmor, actionlint, hadolint, ShellCheck, Bandit), with baselines that may only shrink.
 - Pinned third-party GitHub Actions in existing workflows to commit SHAs and narrowed `release-on-version-change.yml` to `contents: read` at workflow level (write only on the release job).
 
