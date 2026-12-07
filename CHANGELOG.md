@@ -7,6 +7,11 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 
 ## [Unreleased]
 
+### Security
+
+- Pengerasan escape keluaran pada render baris stok di `app.js` (semua nilai data kini melewati `escapeHtml`).
+- Workflow `opencode` kini hanya berjalan untuk komentar dari OWNER, MEMBER, atau COLLABORATOR.
+
 ## [1.29.3] - 2026-07-24
 
 ### Changed

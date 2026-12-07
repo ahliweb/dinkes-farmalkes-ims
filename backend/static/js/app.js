@@ -894,17 +894,17 @@ function initStockTransferTable() {
                 : '';
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><code>${row.kode}</code><input type="hidden" name="stock_id" value="${row.stock_id}"></td>
-                <td>${row.nama}</td>
-                <td><span class="badge bg-light text-dark border">${row.kategori || '-'}</span></td>
-                <td>${row.batch}</td>
-                <td>${row.expiry}</td>
-                <td class="text-end fw-semibold">${formatDecimal(row.available)}</td>
-                <td><span class="badge bg-light text-dark border">${row.funding}</span></td>
+                <td><code>${escapeHtml(row.kode)}</code><input type="hidden" name="stock_id" value="${escapeHtml(row.stock_id)}"></td>
+                <td>${escapeHtml(row.nama)}</td>
+                <td><span class="badge bg-light text-dark border">${escapeHtml(row.kategori || '-')}</span></td>
+                <td>${escapeHtml(row.batch)}</td>
+                <td>${escapeHtml(row.expiry)}</td>
+                <td class="text-end fw-semibold">${escapeHtml(formatDecimal(row.available))}</td>
+                <td><span class="badge bg-light text-dark border">${escapeHtml(row.funding)}</span></td>
                 <td>
                     <div class="input-group input-group-sm">
-                        <input type="number" step="0.01" min="0" max="${row.available}" name="quantity" class="form-control form-control-sm${invalidClass}" value="${escapeHtml(quantityValue)}" placeholder="0">
-                        <button type="button" class="btn btn-outline-secondary js-fill-max" data-available="${row.available}" title="Isi Semua" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Isi Semua">
+                        <input type="number" step="0.01" min="0" max="${escapeHtml(row.available)}" name="quantity" class="form-control form-control-sm${invalidClass}" value="${escapeHtml(quantityValue)}" placeholder="0">
+                        <button type="button" class="btn btn-outline-secondary js-fill-max" data-available="${escapeHtml(row.available)}" title="Isi Semua" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Isi Semua">
                             <i class="bi bi-arrow-bar-down"></i>
                         </button>
                     </div>
