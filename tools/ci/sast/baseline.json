@@ -51,25 +51,11 @@
       "baris": 378
     },
     {
-      "rule": "javascript.browser.security.insecure-document-method",
-      "path": "backend/static/js/app.js",
-      "fingerprint": "e256e4c68a314f4b208cd482ea138ad76f517505fbad171b1cbffc5f563ac5b0",
-      "alasan": "temuan lama saat adopsi 2026-12-07; sebagian nilai baris dari respons JSON server belum melewati escapeHtml, perlu tinjauan manusia dan perbaikan",
-      "baris": 896
-    },
-    {
       "rule": "javascript.browser.security.insecure-innerhtml",
       "path": "backend/static/js/app.js",
       "fingerprint": "d14e94c4f1b393e5cdc861a29c76ac9451a7ed56d5f119672e7c2aba7e069ddd",
       "alasan": "temuan lama saat adopsi 2026-12-07; fragmen baris dari render server (template Django), perlu tinjauan manusia",
       "baris": 378
-    },
-    {
-      "rule": "javascript.browser.security.insecure-innerhtml",
-      "path": "backend/static/js/app.js",
-      "fingerprint": "e4e448d1ed82ad2813a7979fcc983ee8f5856b610ce0f75d99f02280501e9131",
-      "alasan": "temuan lama saat adopsi 2026-12-07; sebagian nilai baris dari respons JSON server belum melewati escapeHtml, perlu tinjauan manusia dan perbaikan",
-      "baris": 896
     },
     {
       "rule": "javascript.browser.security.insecure-document-method",
