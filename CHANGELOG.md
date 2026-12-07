@@ -7,6 +7,10 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 
 ## [Unreleased]
 
+### Security
+
+- Dependensi dinaikkan untuk menutup kerentanan yang dilaporkan `pip-audit`: Django 6.0.7 ke 6.0.11, sqlparse 0.5.5 ke 0.6.1, Pillow 12.3.0 ke 13.0.0 (rilis mayor; validasi unggah gambar diuji ulang), dan tablib 3.9.0 ke 3.10.0.
+
 ## [1.29.3] - 2026-07-24
 
 ### Changed
