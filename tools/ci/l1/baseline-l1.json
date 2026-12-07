@@ -1,0 +1,13 @@
+{
+  "versi": 1,
+  "entri": [
+    {
+      "alat": "zizmor",
+      "aturan": "dangerous-triggers",
+      "path": ".github/workflows/opencode.yml",
+      "fingerprint": "5babb52d444abf4f6f52859154c28309d2f07a407e20084fec0da4a90537a818",
+      "alasan": "temuan lama saat adopsi 2026-12-07; pemicu issue_comment dan pull_request_review_comment pada workflow opencode, perlu tinjauan manusia (pembatasan penulis komentar)",
+      "baris": 4
+    }
+  ]
+}

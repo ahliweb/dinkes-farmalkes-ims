@@ -13,6 +13,8 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 - Pengerasan escape keluaran pada render baris stok di `app.js` (semua nilai data kini melewati `escapeHtml`).
 - Workflow `opencode` kini hanya berjalan untuk komentar dari OWNER, MEMBER, atau COLLABORATOR.
 - Render baris stok di `app.js` kini dibangun dengan `createElement`/`textContent` tanpa `innerHTML`; keluaran DOM identik.
+- Added a layered CI security workflow (`keamanan.yml`) without CodeQL: gitleaks, OpenGrep with pinned rules, and per-ecosystem L1 checkers (OSV-Scanner offline, zizmor, actionlint, hadolint, ShellCheck, Bandit), with baselines that may only shrink.
+- Pinned third-party GitHub Actions in existing workflows to commit SHAs and narrowed `release-on-version-change.yml` to `contents: read` at workflow level (write only on the release job).
 
 ## [1.29.3] - 2026-07-24
 

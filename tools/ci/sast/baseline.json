@@ -1,0 +1,96 @@
+{
+  "versi": 1,
+  "entri": [
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "1ccf7e44b180632881fa69c8b2e6cada1eefb9f1a9ffc17ff274c0e73abc6ee3",
+      "alasan": "temuan lama saat adopsi 2026-12-07; nilai dilewatkan escapeHtml, kemungkinan positif palsu",
+      "baris": 785
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "3720fbe7eb8da86c2a625153791656bd2681aa3b83fbcedb172592b88a45c33f",
+      "alasan": "temuan lama saat adopsi 2026-12-07; nilai dilewatkan escapeHtml, kemungkinan positif palsu",
+      "baris": 563
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "a4cbaaca009432adb8aa5740258e068d8b4d91175fcfaef9a54039471cdf1bfa",
+      "alasan": "temuan lama saat adopsi 2026-12-07; fragmen baris dari render server (template Django), perlu tinjauan manusia",
+      "baris": 257
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "23d4e914dab608cd9ea4b77fd85466a28d5b5a561af264244d6e77068e9b4c99",
+      "alasan": "temuan lama saat adopsi 2026-12-07; fragmen baris dari render server (template Django), perlu tinjauan manusia",
+      "baris": 257
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "5ec26225b18dbec600dd7ff99702fc1cde390467ec28d6016e9506835797caf6",
+      "alasan": "temuan lama saat adopsi 2026-12-07; nilai dilewatkan escapeHtml, kemungkinan positif palsu",
+      "baris": 563
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/allocation-form.js",
+      "fingerprint": "ea0081f7ced4d205399a900547cc198f5908782f5bf8d09f75ba320fec14e40a",
+      "alasan": "temuan lama saat adopsi 2026-12-07; nilai dilewatkan escapeHtml, kemungkinan positif palsu",
+      "baris": 785
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/app.js",
+      "fingerprint": "3f04d6fd0ed94c821a044cdb3b623732a97ca98d47eeb432870c885105e02b5e",
+      "alasan": "temuan lama saat adopsi 2026-12-07; fragmen baris dari render server (template Django), perlu tinjauan manusia",
+      "baris": 378
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/app.js",
+      "fingerprint": "d14e94c4f1b393e5cdc861a29c76ac9451a7ed56d5f119672e7c2aba7e069ddd",
+      "alasan": "temuan lama saat adopsi 2026-12-07; fragmen baris dari render server (template Django), perlu tinjauan manusia",
+      "baris": 378
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/puskesmas-stock.js",
+      "fingerprint": "2c32f084ca835a574ca6d7d4b7d2cd14a3af72d64829e4c52e4b18e599c3dadd",
+      "alasan": "temuan lama saat adopsi 2026-12-07; markup dibangun dengan helper escapeHtml, kemungkinan positif palsu",
+      "baris": 144
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/puskesmas-stock.js",
+      "fingerprint": "65290781334c267e3c657cc195b9a8c093d7fe71408cabd8ab3f8b6aeddfadfd",
+      "alasan": "temuan lama saat adopsi 2026-12-07; memulihkan teks tombol dari atribut data sendiri, kemungkinan positif palsu",
+      "baris": 191
+    },
+    {
+      "rule": "javascript.browser.security.insecure-document-method",
+      "path": "backend/static/js/puskesmas-stock.js",
+      "fingerprint": "76728356022f1ff22ff5ab46b4db800d9f01380ded28f03ff74ad6feab9142af",
+      "alasan": "temuan lama saat adopsi 2026-12-07; elemen dari respons server pada halaman yang sama, perlu tinjauan manusia",
+      "baris": 182
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/puskesmas-stock.js",
+      "fingerprint": "6eb866c43f98c7be2cd3717329f5719c2d4a9606ead7f292e7501c5af2e5bd46",
+      "alasan": "temuan lama saat adopsi 2026-12-07; markup dibangun dengan helper escapeHtml, kemungkinan positif palsu",
+      "baris": 144
+    },
+    {
+      "rule": "javascript.browser.security.insecure-innerhtml",
+      "path": "backend/static/js/puskesmas-stock.js",
+      "fingerprint": "8cd356c7530ae8abd2036d537358570367c390dc2aa065f909957b13ec6ff4c3",
+      "alasan": "temuan lama saat adopsi 2026-12-07; memulihkan teks tombol dari atribut data sendiri, kemungkinan positif palsu",
+      "baris": 191
+    }
+  ]
+}
