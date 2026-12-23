@@ -9,6 +9,7 @@ The format is based on Keep a Changelog and follows Semantic Versioning (`MAJOR.
 
 ### Security
 
+- CI: `pip-audit` ignores CVE-2026-137940 in Pillow until 2027-01-23, because there is no fixed release yet and the application does not use the affected `ImageMath` function. After that date the check reports it again.
 - Dependensi dinaikkan untuk menutup kerentanan yang dilaporkan `pip-audit`: Django 6.0.7 ke 6.0.11, sqlparse 0.5.5 ke 0.6.1, Pillow 12.3.0 ke 13.0.0 (rilis mayor; validasi unggah gambar diuji ulang), dan tablib 3.9.0 ke 3.10.0.
 - Pengerasan escape keluaran pada render baris stok di `app.js` (semua nilai data kini melewati `escapeHtml`).
 - Workflow `opencode` kini hanya berjalan untuk komentar dari OWNER, MEMBER, atau COLLABORATOR.
